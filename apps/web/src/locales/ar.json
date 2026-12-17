@@ -18,7 +18,8 @@
     "purchases": "المشتريات",
     "production": "الإنتاج",
     "catalog": "المنتجات",
-    "dashboard": "لوحة التحكم"
+    "dashboard": "لوحة التحكم",
+    "settings": "الإعدادات"
   },
   "common": {
     "search": "بحث",
@@ -155,7 +156,13 @@
     "price_override": "لا يمكنك تغيير السعر",
     "no_session": "لا توجد جولة مفتوحة",
     "duplicateRef": "المرجع مستعمل من قبل",
-    "reason_required": "السبب مطلوب"
+    "reason_required": "السبب مطلوب",
+    "unit_in_use": "منتجات نشطة تستعمل هذه الوحدة",
+    "balance_not_zero": "الرصيد ليس صفرًا، انقل المال أولًا",
+    "pending_payments": "توجد تحويلات تنتظر التأكيد",
+    "session_open": "توجد جولة مفتوحة، أغلقها أولًا",
+    "stock_left": "يوجد مخزون، فرّغه أولًا",
+    "last_factory": "لا يمكن أرشفة آخر مصنع"
   },
   "auditActions": {
     "auth_login": "تسجيل دخول",
@@ -190,7 +197,30 @@
     "product_create": "إضافة منتج",
     "product_update": "تعديل منتج",
     "product_price_change": "تغيير سعر",
-    "supplier_create": "إضافة مورد"
+    "supplier_create": "إضافة مورد",
+    "unit_create": "إضافة وحدة",
+    "unit_update": "تعديل وحدة",
+    "unit_archive": "أرشفة وحدة",
+    "unit_restore": "استعادة وحدة",
+    "supplier_update": "تعديل مورد",
+    "supplier_archive": "أرشفة مورد",
+    "supplier_restore": "استعادة مورد",
+    "expense_category_create": "إضافة فئة مصاريف",
+    "expense_category_update": "تعديل فئة مصاريف",
+    "expense_category_archive": "أرشفة فئة مصاريف",
+    "expense_category_restore": "استعادة فئة مصاريف",
+    "account_create": "إضافة حساب",
+    "account_update": "تعديل حساب",
+    "account_archive": "أرشفة حساب",
+    "account_restore": "استعادة حساب",
+    "factory_create": "إضافة مصنع",
+    "factory_update": "تعديل مصنع",
+    "factory_archive": "أرشفة مصنع",
+    "factory_restore": "استعادة مصنع",
+    "lorry_create": "إضافة شاحنة",
+    "lorry_update": "تعديل شاحنة",
+    "lorry_archive": "إيقاف شاحنة",
+    "stock_opening": "مخزون افتتاحي"
   },
   "modules": {
     "users": "المستخدمون",
@@ -354,7 +384,10 @@
     "all": "الكل",
     "quarantine": "الحجر",
     "expired": "منتهي",
-    "expiresSoon": "ينتهي قريبًا"
+    "expiresSoon": "ينتهي قريبًا",
+    "opening": "مخزون افتتاحي",
+    "unitCost": "تكلفة الوحدة",
+    "rawTab": "المواد الخام"
   },
   "shops": {
     "new": "محل جديد",
@@ -457,5 +490,36 @@
     "returns": "المرتجعات",
     "todayVisits": "زيارات اليوم",
     "pending": "قيد التحقق"
+  },
+  "settings": {
+    "units": "الوحدات",
+    "suppliers": "الموردون",
+    "categories": "فئات المصاريف",
+    "accounts": "الصناديق والحسابات",
+    "factories": "المصانع",
+    "lorries": "الشاحنات",
+    "code": "الرمز",
+    "phone": "الهاتف",
+    "location": "الموقع",
+    "plate": "رقم اللوحة",
+    "noDriver": "بدون سائق",
+    "allFactories": "كل المصانع",
+    "ACTIVE": "تعمل",
+    "MAINTENANCE": "في الصيانة",
+    "RETIRED": "متوقفة",
+    "productCount_zero": "لا منتجات",
+    "productCount_one": "منتج واحد",
+    "productCount_two": "منتجان",
+    "productCount_few": "{{count}} منتجات",
+    "productCount_many": "{{count}} منتجًا",
+    "productCount_other": "{{count}} منتج",
+    "expenseCount_zero": "لا مصاريف",
+    "expenseCount_one": "مصروف واحد",
+    "expenseCount_two": "مصروفان",
+    "expenseCount_few": "{{count}} مصاريف",
+    "expenseCount_many": "{{count}} مصروفًا",
+    "expenseCount_other": "{{count}} مصروف",
+    "packs": "وحدات التعبئة",
+    "inBase": "بعدد {{unit}}"
   }
 }

@@ -54,7 +54,7 @@ export function fleetRoutes(app: FastifyInstance) {
       .select(['l.id', 'l.code', 'l.plate', 'l.status', 'l.factory_id', 'u.id as driver_id', 'u.full_name as driver_name', 's.id as session_id', 's.number as session_number', 's.business_date as session_date',
         sql<string>`coalesce((select sum(b.qty) from stock_balance b join stock_location sl on sl.id = b.location_id where sl.lorry_id = l.id and sl.type = 'LORRY'), 0)`.as('stock_qty'),
         sql<string>`coalesce((select sum(b.qty) from stock_balance b join stock_location sl on sl.id = b.location_id where sl.lorry_id = l.id and sl.type = 'QUARANTINE'), 0)`.as('returns_qty')])
-      .where('l.company_id', '=', a.companyId).where('l.factory_id', 'in', readFactories(a, factoryId)).orderBy('l.code').execute();
+      .where('l.company_id', '=', a.companyId).where('l.status', '!=', 'RETIRED').where('l.factory_id', 'in', readFactories(a, factoryId)).orderBy('l.code').execute();
     return { items: rows.map((r) => ({ id: r.id, code: r.code, plate: r.plate, status: r.status, factoryId: r.factory_id, driverId: r.driver_id, driverName: r.driver_name, sessionId: r.session_id, sessionNumber: r.session_number, sessionDate: r.session_date, stockQty: r.stock_qty, returnsQty: r.returns_qty })) };
   });
 

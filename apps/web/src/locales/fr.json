@@ -18,7 +18,8 @@
     "purchases": "Achats",
     "production": "Production",
     "catalog": "Produits",
-    "dashboard": "Tableau de bord"
+    "dashboard": "Tableau de bord",
+    "settings": "Paramètres"
   },
   "common": {
     "search": "Rechercher",
@@ -155,7 +156,13 @@
     "price_override": "Vous ne pouvez pas modifier le prix",
     "no_session": "Pas de tournée ouverte",
     "duplicateRef": "Référence déjà utilisée",
-    "reason_required": "Motif obligatoire"
+    "reason_required": "Motif obligatoire",
+    "unit_in_use": "Des produits actifs utilisent cette unité",
+    "balance_not_zero": "Le solde n'est pas nul, déplacez l'argent d'abord",
+    "pending_payments": "Des paiements attendent une vérification",
+    "session_open": "Une tournée est ouverte, fermez-la d'abord",
+    "stock_left": "Il reste du stock, déchargez d'abord",
+    "last_factory": "La dernière usine ne peut pas être archivée"
   },
   "auditActions": {
     "auth_login": "Connexion",
@@ -190,7 +197,30 @@
     "product_create": "Produit ajouté",
     "product_update": "Produit modifié",
     "product_price_change": "Prix modifié",
-    "supplier_create": "Fournisseur ajouté"
+    "supplier_create": "Fournisseur ajouté",
+    "unit_create": "Ajout unité",
+    "unit_update": "Modification unité",
+    "unit_archive": "Archivage unité",
+    "unit_restore": "Restauration unité",
+    "supplier_update": "Modification fournisseur",
+    "supplier_archive": "Archivage fournisseur",
+    "supplier_restore": "Restauration fournisseur",
+    "expense_category_create": "Ajout catégorie",
+    "expense_category_update": "Modification catégorie",
+    "expense_category_archive": "Archivage catégorie",
+    "expense_category_restore": "Restauration catégorie",
+    "account_create": "Ajout compte",
+    "account_update": "Modification compte",
+    "account_archive": "Archivage compte",
+    "account_restore": "Restauration compte",
+    "factory_create": "Ajout usine",
+    "factory_update": "Modification usine",
+    "factory_archive": "Archivage usine",
+    "factory_restore": "Restauration usine",
+    "lorry_create": "Ajout camion",
+    "lorry_update": "Modification camion",
+    "lorry_archive": "Camion hors service",
+    "stock_opening": "Stock d'ouverture"
   },
   "modules": {
     "users": "Utilisateurs",
@@ -354,7 +384,10 @@
     "all": "Tout",
     "quarantine": "Quarantaine",
     "expired": "Périmé",
-    "expiresSoon": "Bientôt périmé"
+    "expiresSoon": "Bientôt périmé",
+    "opening": "Stock d'ouverture",
+    "unitCost": "Coût unitaire",
+    "rawTab": "Matières premières"
   },
   "shops": {
     "new": "Nouvelle boutique",
@@ -457,5 +490,28 @@
     "returns": "Retours",
     "todayVisits": "Visites du jour",
     "pending": "À vérifier"
+  },
+  "settings": {
+    "units": "Unités",
+    "suppliers": "Fournisseurs",
+    "categories": "Catégories de dépenses",
+    "accounts": "Caisses et comptes",
+    "factories": "Usines",
+    "lorries": "Camions",
+    "code": "Code",
+    "phone": "Téléphone",
+    "location": "Lieu",
+    "plate": "Immatriculation",
+    "noDriver": "Sans chauffeur",
+    "allFactories": "Toutes les usines",
+    "ACTIVE": "En service",
+    "MAINTENANCE": "En maintenance",
+    "RETIRED": "Hors service",
+    "productCount_one": "{{count}} produit",
+    "productCount_other": "{{count}} produits",
+    "expenseCount_one": "{{count}} dépense",
+    "expenseCount_other": "{{count}} dépenses",
+    "packs": "Unités d'emballage",
+    "inBase": "en {{unit}}"
   }
 }

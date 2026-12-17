@@ -17,6 +17,7 @@ import { inventoryRoutes } from './modules/inventory';
 import { salesRoutes } from './modules/sales';
 import { financeRoutes } from './modules/finance';
 import { dashboardRoutes } from './modules/dashboard';
+import { settingsRoutes } from './modules/settings';
 
 export async function buildServer(opts: { logger?: boolean } = {}) {
   const app = Fastify({
@@ -43,6 +44,7 @@ export async function buildServer(opts: { logger?: boolean } = {}) {
   fleetRoutes(app);
   inventoryRoutes(app);
   salesRoutes(app);
+  settingsRoutes(app);
   financeRoutes(app);
   dashboardRoutes(app);
   return app;

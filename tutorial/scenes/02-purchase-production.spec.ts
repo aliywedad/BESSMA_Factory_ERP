@@ -89,7 +89,7 @@ test('02 purchasing, production, stock, loading a lorry', async ({ page }) => {
   await s.nav('المخزون', 'المخزون: صورة لحظية لكل الكميات وقيمتها بالتكلفة.');
   await s.click(f().getByRole('radio', { name: 'المخزن' }), '"المخزن": المنتجات الجاهزة.');
   await s.point(f().locator('table tr', { hasText: 'حليب 1 لتر' }).first(), '980 علبة، برقم الدفعة وتاريخ الانتهاء والقيمة.');
-  await s.click(f().getByRole('radio', { name: 'مواد وتغليف' }), '"مواد وتغليف": ما بقي من المواد الخام.');
+  await s.click(f().getByRole('radio', { name: 'المواد الخام' }), '"المواد الخام": ما بقي من المواد الخام.');
   await s.say('الأزرار الأخرى: الحجر للبضاعة المرتجعة، الشاحنات، وما لدى المحلات بالأمانة.');
   await s.click(f().getByRole('radio', { name: 'الكل' }));
 

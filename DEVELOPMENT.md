@@ -28,6 +28,8 @@ pnpm e2e               # Playwright: own API :4199 + web :5199 on the test DB; s
 
 Open http://localhost:5180 and sign in with an account from `actors.md` (every seed account uses `1234`).
 
+On every start the API applies pending migrations, then fills in anything a company is missing that the app can't work without (system ledger accounts, warehouses, lorry locations, driver cash accounts, and default units and expense categories if there are none): `apps/api/src/db/ensure-defaults.ts`. It only adds missing records, so a production database that was not created by the seed still works. Everything else (units, suppliers, expense categories, cash boxes and wallets, factories, lorries) is maintained by admins on the Settings page.
+
 ### On a phone
 
 Phone and computer on the same Wi-Fi, `pnpm dev` running, then open `http://<computer-LAN-IP>:5180` on the phone

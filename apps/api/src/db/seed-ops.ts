@@ -28,7 +28,15 @@ export const SYSTEM_ACCOUNTS: [SystemAccount, string, 'ASSET' | 'LIABILITY' | 'E
   ['count_variance', '5120', 'EXPENSE', 'فروقات الجرد', "Écarts d'inventaire"],
 ];
 
-const EXPENSE_CATEGORIES: [string, string, string][] = [
+export const DEFAULT_UNITS: [string, string, string][] = [
+  ['pcs', 'قطعة', 'pièce'],
+  ['L', 'لتر', 'L'],
+  ['kg', 'كغ', 'kg'],
+  ['bag', 'كيس', 'sac'],
+  ['case', 'كرتونة', 'carton'],
+];
+
+export const EXPENSE_CATEGORIES: [string, string, string][] = [
   ['6100', 'الأجور', 'Salaires'],
   ['6200', 'الوقود', 'Carburant'],
   ['6300', 'الكهرباء', 'Électricité'],
@@ -41,13 +49,7 @@ const EXPENSE_CATEGORIES: [string, string, string][] = [
 export async function seedOperations(trx: Db, companyId: string, fid: { A: string; B: string }, superAdmin: { id: string; fullName: string }) {
   // units
   const units: Record<string, string> = {};
-  for (const [code, ar, fr] of [
-    ['pcs', 'قطعة', 'pièce'],
-    ['L', 'لتر', 'L'],
-    ['kg', 'كغ', 'kg'],
-    ['bag', 'كيس', 'sac'],
-    ['case', 'كرتونة', 'carton'],
-  ] as const) {
+  for (const [code, ar, fr] of DEFAULT_UNITS) {
     units[code] = (await trx.insertInto('unit').values({ company_id: companyId, code, name_ar: ar, name_fr: fr }).returning('id').executeTakeFirstOrThrow()).id;
   }
 

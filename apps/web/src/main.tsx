@@ -26,6 +26,7 @@ import { FleetPage, SessionPage } from './pages/admin/Fleet';
 import { StockPage } from './pages/admin/Stock';
 import { FinancePage } from './pages/admin/Finance';
 import { CatalogPage } from './pages/admin/Catalog';
+import { SettingsPage } from './pages/admin/Settings';
 import { grants } from '@bessma/shared';
 
 function HomeRoute() {
@@ -85,6 +86,7 @@ const router = createBrowserRouter([
           { path: 'users', element: <UsersPage /> },
           { path: 'audit', element: <AuditPage /> },
           { path: 'roles', element: <RolesPage /> },
+          { path: 'settings', element: <SettingsPage /> },
           ...(import.meta.env.DEV ? [{ path: 'design', element: <DesignSystemPage /> }] : []),
           { path: '*', element: <Navigate to="/" replace /> },
         ],

@@ -1,22 +1,81 @@
 import type { FastifyInstance } from 'fastify';
 import { sql } from 'kysely';
 import { z } from 'zod';
-import { D, normSearch, type Dec } from '@bessma/shared';
+import { D, normSearch, toBase, type Dec } from '@bessma/shared';
 import { db } from '../db';
 import { hasPermission, requirePermission } from '../lib/auth';
-import { badRequest } from '../lib/errors';
+import { badRequest, forbidden } from '../lib/errors';
 import { idempotent } from '../lib/idempotency';
 import { likePattern } from '../lib/list';
 import { writeAudit } from '../lib/audit';
-import { dateIn, qtyIn } from '../lib/num';
+import { dateIn, priceIn, qtyIn } from '../lib/num';
 import { makeCtx, readFactories } from '../lib/scope';
-import { nextNumber, s } from '../engine/core';
+import { m2, nextNumber, s } from '../engine/core';
 import { inventoryAccountKey, postJournal, sysAccount } from '../engine/ledger';
-import { createEvent, factoryLocation, move, sumQty, sumValue, type Alloc } from '../engine/stock';
+import { createEvent, createLayer, factoryLocation, move, receive, sumQty, sumValue, type Alloc } from '../engine/stock';
 
 const LOCATION_TYPES = ['RAW', 'PACKAGING', 'FINISHED', 'QUARANTINE', 'LORRY', 'SHOP_CONSIGNMENT'] as const;
 
+const RECEIVE_INTO = { RAW: 'RAW', CONSUMABLE: 'RAW', PACKAGING: 'PACKAGING', FINISHED: 'FINISHED' } as const;
+
 export function inventoryRoutes(app: FastifyInstance) {
+  /**
+   * Opening stock: goods already on hand when the company starts using the app (or adds a factory).
+   * Each line becomes its own lot and cost layer at the cost entered; the value is brought in
+   * against opening equity, like a cash box's opening balance. Not for day-to-day receipts: those are purchases.
+   */
+  app.post('/api/v1/stock/opening', async (req, reply) => {
+    const a = requirePermission(req, 'stock.manage');
+    if (!hasPermission(a, 'cost.view')) throw forbidden('permission', 'Missing permission: cost.view');
+    const input = z.object({
+      factoryId: z.uuid(),
+      businessDate: dateIn.optional(),
+      notes: z.string().trim().max(500).optional().nullable(),
+      lines: z.array(z.object({
+        productId: z.uuid(), qty: qtyIn, unitId: z.uuid(), unitCost: priceIn,
+        lotCode: z.string().trim().max(40).optional().nullable(), expiresOn: dateIn.optional().nullable(),
+      })).min(1).max(100),
+    }).parse(req.body);
+
+    const res = await idempotent(req, a, async (trx) => {
+      const ctx = makeCtx(trx, a, input.factoryId, input.businessDate);
+      const ids = input.lines.map((l) => l.productId);
+      const products = await trx.selectFrom('product').select(['id', 'type', 'base_unit_id', 'archived_at', 'name_ar', 'name_fr']).where('company_id', '=', a.companyId).where('id', 'in', ids).execute();
+      const conv = await trx.selectFrom('product_unit').select(['product_id', 'unit_id', 'numerator', 'denominator']).where('product_id', 'in', ids).execute();
+      const number = await nextNumber(trx, a.companyId, 'OPN');
+      const docId = crypto.randomUUID();
+      const eventId = await createEvent(ctx, 'OPENING', 'OPENING_STOCK', docId, input.notes);
+      const byAccount = new Map<string, Dec>();
+      let total = new D(0);
+      for (const [i, l] of input.lines.entries()) {
+        const p = products.find((x) => x.id === l.productId);
+        if (!p || p.archived_at) throw badRequest('product', 'Unknown product', { [`lines.${i}.productId`]: 'invalid' });
+        let qtyBase: Dec;
+        if (l.unitId === p.base_unit_id) qtyBase = new D(l.qty);
+        else {
+          const c = conv.find((x) => x.product_id === p.id && x.unit_id === l.unitId);
+          if (!c) throw badRequest('unit', 'Unit not allowed for this product', { [`lines.${i}.unitId`]: 'invalid' });
+          qtyBase = toBase(l.qty, c.numerator, c.denominator);
+        }
+        if (!qtyBase.greaterThan(0)) throw badRequest('qty', 'Quantity must be positive', { [`lines.${i}.qty`]: 'positive' });
+        const value = m2(new D(l.qty).times(l.unitCost));
+        const layer = await createLayer(ctx, { productId: p.id, lotCode: l.lotCode || `${number}-${i + 1}`, expiresOn: l.expiresOn ?? null, sourceType: 'OPENING_STOCK', sourceId: docId, qty: qtyBase, value });
+        await receive(ctx, eventId, await factoryLocation(trx, ctx.factoryId, RECEIVE_INTO[p.type as keyof typeof RECEIVE_INTO]), layer);
+        const acc = await sysAccount(trx, a.companyId, inventoryAccountKey(p.type));
+        byAccount.set(acc, (byAccount.get(acc) ?? new D(0)).plus(value));
+        total = total.plus(value);
+      }
+      await postJournal(ctx, { sourceType: 'OPENING_STOCK', sourceId: docId, purpose: 'opening_stock', memo: number }, [
+        ...[...byAccount.entries()].map(([accountId, debit]) => ({ accountId, debit })),
+        { accountId: await sysAccount(trx, a.companyId, 'opening_equity'), credit: total },
+      ]);
+      await writeAudit(trx, a, { action: 'stock.opening', entityType: 'opening_stock', entityId: docId, factoryId: ctx.factoryId,
+        after: { number, total: s(total, 2), lines: input.lines }, label: `${number} ${products.map((p) => p.name_ar).join(' ')}` });
+      return { status: 201, body: { id: docId, number, total: s(total, 2) } };
+    });
+    return reply.status(res.status).send(res.body);
+  });
+
   /** Current stock by location, product and lot. A master-data style view: "as of now", no date window. */
   app.get('/api/v1/stock', async (req) => {
     const a = requirePermission(req, 'stock.view');

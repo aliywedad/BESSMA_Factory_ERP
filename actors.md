@@ -16,6 +16,12 @@ Development and test only. Created by the dev seed (`pnpm db:reset && pnpm db:se
 | 8 | Khadijetou Sy | Driver | Chauffeur | B | 33000003 | ar | Driver in the second factory |
 | 9 | Yahya Ba | Driver (deactivated) | Chauffeur | A | 33000009 | ar | Sign-in must be refused |
 
+Added by hand to the local dev database (not in the seed, so `db:reset` removes it; recreate it from Users → New user):
+
+| Name | Built-in role | Factories | Phone | Lang |
+|---|---|---|---|---|
+| Admin | Super admin | all | 34135930 | ar |
+
 ## Custom roles in the seed
 
 | Role | For | Permissions |

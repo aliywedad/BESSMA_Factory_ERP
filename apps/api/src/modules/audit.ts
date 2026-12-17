@@ -19,7 +19,7 @@ export function auditRoutes(app: FastifyInstance) {
       .where('e.company_id', '=', a.companyId);
 
     // Factory admins: events in their factories, or company-level events they made themselves.
-    if (a.role !== 'SUPER_ADMIN') q = q.where((eb) => eb.or([eb('e.factory_id', 'in', a.factoryIds), eb('e.actor_id', '=', a.id)]));
+    if (a.role !== 'SUPER_ADMIN') q = q.where((eb) => eb.or([eb('e.factory_id', 'in', a.factoryIds.length ? a.factoryIds : ['00000000-0000-0000-0000-000000000000']), eb('e.actor_id', '=', a.id)]));
     if (range.from) q = q.where('e.created_at', '>=', new Date(range.from));
     if (range.to) q = q.where('e.created_at', '<=', new Date(range.to));
     if (lq.q) q = q.where(sql<boolean>`e.search_text like ${likePattern(normSearch(lq.q))}`);

@@ -568,6 +568,7 @@ export interface Supplier {
 }
 
 export interface Unit {
+  archived_at: Timestamp | null;
   code: string;
   company_id: string;
   id: Generated<string>;

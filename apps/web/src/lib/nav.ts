@@ -1,4 +1,4 @@
-import { Boxes, CalendarCheck, Factory, Home, Landmark, Package, Palette, ScrollText, ShieldCheck, ShoppingCart, Store, Truck, Users, type LucideIcon } from 'lucide-react';
+import { Boxes, CalendarCheck, Factory, Home, Landmark, Package, Palette, ScrollText, Settings, ShieldCheck, ShoppingCart, Store, Truck, Users, type LucideIcon } from 'lucide-react';
 import { grants } from '@bessma/shared';
 import type { Me } from './session';
 
@@ -33,6 +33,7 @@ export function navFor(me: Me): NavItem[] {
   if (can('stock.view')) items.push({ to: '/catalog', label: 'nav.catalog', icon: Package });
   if (can('users.view')) items.push({ to: '/users', label: 'nav.users', icon: Users });
   if (can('users.view') || can('roles.manage')) items.push({ to: '/roles', label: 'nav.roles', icon: ShieldCheck });
+  if (can('settings.manage') || can('purchasing.manage')) items.push({ to: '/settings', label: 'nav.settings', icon: Settings });
   if (can('audit.view')) items.push({ to: '/audit', label: 'nav.audit', icon: ScrollText });
   if (import.meta.env.DEV) items.push({ to: '/design', label: 'nav.design', icon: Palette });
   items.slice(0, 4).forEach((i) => (i.main = true));

@@ -29,7 +29,7 @@ const productSchema = z.object({
 export function catalogRoutes(app: FastifyInstance) {
   app.get('/api/v1/units', async (req) => {
     const a = requireActor(req);
-    return { items: await db.selectFrom('unit').select(['id', 'code', 'name_ar as nameAr', 'name_fr as nameFr']).where('company_id', '=', a.companyId).orderBy('code').execute() };
+    return { items: await db.selectFrom('unit').select(['id', 'code', 'name_ar as nameAr', 'name_fr as nameFr']).where('company_id', '=', a.companyId).where('archived_at', 'is', null).orderBy('code').execute() };
   });
 
   /** Names, units and selling prices only — never costs. Any signed-in user may read it. */
@@ -90,7 +90,7 @@ export function catalogRoutes(app: FastifyInstance) {
 
   app.patch<{ Params: { id: string } }>('/api/v1/products/:id', async (req) => {
     const a = requirePermission(req, 'stock.manage');
-    const input = productSchema.omit({ type: true, baseUnitId: true, units: true }).partial().extend({ version: z.number().int(), archived: z.boolean().optional() }).parse(req.body);
+    const input = productSchema.omit({ type: true, baseUnitId: true, units: true }).partial().extend({ version: z.number().int(), archived: z.boolean().optional(), units: productSchema.shape.units.optional() }).parse(req.body);
     const p = await db.selectFrom('product').selectAll().where('id', '=', req.params.id).where('company_id', '=', a.companyId).executeTakeFirst();
     if (!p) throw notFound('product');
     return db.transaction().execute(async (trx) => {
@@ -111,6 +111,12 @@ export function catalogRoutes(app: FastifyInstance) {
         .where('version', '=', input.version)
         .executeTakeFirst();
       if (Number(upd.numUpdatedRows) !== 1) throw conflict('stale', 'Changed by someone else, reload');
+      // package sizes only convert at entry; past documents keep their base quantities
+      if (input.units) {
+        await trx.deleteFrom('product_unit').where('product_id', '=', p.id).execute();
+        const rows = input.units.filter((u) => u.unitId !== p.base_unit_id);
+        if (rows.length) await trx.insertInto('product_unit').values(rows.map((u) => ({ product_id: p.id, unit_id: u.unitId, numerator: u.numerator, denominator: u.denominator }))).execute();
+      }
       // price changes are audited explicitly (spec §9)
       await writeAudit(trx, a, {
         action: input.defaultPrice !== undefined && input.defaultPrice !== p.default_price ? 'product.price_change' : 'product.update',

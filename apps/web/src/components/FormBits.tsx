@@ -28,10 +28,11 @@ export function FactoryField({ value, onChange }: { value: string; onChange: (v:
   );
 }
 
-export function FormError({ error }: { error: unknown }) {
+/** `duplicate`: message key for a 409 duplicate (defaults to "reference already used"). */
+export function FormError({ error, duplicate }: { error: unknown; duplicate?: string }) {
   const { t } = useTranslation();
   if (!error) return null;
-  return <p role="alert" className="rounded-[var(--radius-input)] bg-danger-pale px-3 py-2 text-sm text-danger">{errorText(t, error)}</p>;
+  return <p role="alert" className="rounded-[var(--radius-input)] bg-danger-pale px-3 py-2 text-sm text-danger">{errorText(t, error, duplicate)}</p>;
 }
 
 export function SheetFooter({ onCancel, form, loading, disabled, label }: { onCancel: () => void; form: string; loading?: boolean; disabled?: boolean; label?: ReactNode }) {

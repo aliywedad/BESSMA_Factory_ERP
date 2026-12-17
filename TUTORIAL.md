@@ -134,10 +134,12 @@ More detail is in [actors.md](actors.md).
 - **Factories table:** sales and production per factory (shown when there are several).
 
 ### Stock (المخزون), videos 2 and 4
-- Buttons by place: **الكل** (all), **المخزن** (finished goods), **مواد وتغليف** (materials), **التغليف** (packaging), **الحجر** (quarantine), **الشاحنات** (lorries), **لدى المحلات** (at shops).
+- Buttons by place: **الكل** (all), **المخزن** (finished goods), **المواد الخام** (raw materials), **التغليف** (packaging), **الحجر** (quarantine), **الشاحنات** (lorries), **لدى المحلات** (at shops).
 - Each line shows the product, place, lot, expiry, quantity and, if you may see costs, value and unit cost. An expired lot or one close to expiry is marked.
 - **إعادة للبيع** (Release to sale), on factory quarantine lines: checked goods go back to the warehouse. The reason is optional.
 - **إتلاف** (Dispose), on factory quarantine lines: destroys goods. The reason is required, and the cost is recorded as a stock loss.
+
+- **مخزون افتتاحي** (Opening stock): for goods already on the shelf when you start using the app, or when you add a factory. Enter factory, date, and lines of product, quantity, unit and **تكلفة الوحدة** (cost per unit), plus lot and expiry for products that expire. The goods go to the right store (materials, packaging or finished goods) at that cost, and the value is recorded once against opening equity, the same way as a cash box's starting balance. Everyday arrivals are purchases, not opening stock. Needs stock (manage) and permission to see costs.
 
 ### Fleet (الأسطول), videos 2 and 4
 - One card per lorry: driver, quantity on board, returns on board, session status.
@@ -198,6 +200,25 @@ No account can be spent below zero.
   - Type, Arabic name, French name, SKU, base unit.
   - Selling price (finished goods), low-stock level.
   - **الصلاحية** (Expiry), with the shelf life in days.
+  - **وحدات التعبئة** (Package sizes): for example 1 carton = 24 pieces. Purchases can then be entered by the carton.
+- **تعديل** (Edit): names, SKU, price, low-stock level, expiry and package sizes. The type and base unit stay fixed because stock is counted in them.
+- **أرشفة / استعادة** (Archive / Restore): hides a product from new documents; its history stays.
+
+### Settings (الإعدادات)
+Every dropdown list in the app comes from here. Nothing is deleted: **أرشفة** (Archive) hides a record from new documents, and **استعادة** (Restore) brings it back. The status filter in the search card shows archived records.
+
+Who can use it: the Super admin, or an admin whose role has **الإعدادات** (settings). An admin with purchasing (manage) sees only the suppliers.
+
+| Section | What you set | Rules |
+|---|---|---|
+| **الوحدات** (Units) | Code (e.g. `kg`), Arabic and French name | A unit used by an active product can't be archived. |
+| **الموردون** (Suppliers) | Name, phone, notes | Archived suppliers leave the purchase form. |
+| **فئات المصاريف** (Expense categories) | Arabic and French name | Each category gets its own expense account (code 6xxx) automatically. |
+| **الصناديق والحسابات** (Cash boxes and accounts) | Type: cash box (belongs to a factory), wallet (Bankily, Masrivi, Sedad…) or bank; names; opening balance | A new wallet appears at once as a payment method for drivers. The opening balance is the money already held on the day the account is added; it is entered once, against opening equity. An account can only be archived when its balance is zero and no transfer is waiting. |
+| **المصانع** (Factories) | Code, Arabic and French name, location | Super admin only. A new factory gets its warehouses and a cash box automatically. It can't be archived while it holds stock or money or has an open session. |
+| **الشاحنات** (Lorries) | Factory, code, plate, driver, status (in service / maintenance), notes | A driver drives one lorry at a time; picking them for another lorry frees the old one. The driver can't be changed while a session is open. **أرشفة** puts the lorry out of service; it must be empty. |
+
+The other lists are fixed on purpose because the stock and accounting rules depend on them: product types, the three base roles, payment "cash", stock places and document statuses.
 
 ### Users (المستخدمون), video 1
 - Filters: base role, status, custom role.

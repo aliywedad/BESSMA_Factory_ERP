@@ -2,7 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Plus, Trash2 } from 'lucide-react';
-import { businessDate } from '@bessma/shared';
+import { businessDate, D } from '@bessma/shared';
 import { api, get, qs } from '../../lib/api';
 import { pname, useProducts } from '../../lib/data';
 import { fmtDate, fmtMoney, fmtQty } from '../../lib/format';
@@ -74,7 +74,10 @@ function BatchForm({ onClose }: { onClose: () => void }) {
   const [date, setDate] = useState(businessDate());
   const [planned, setPlanned] = useState('');
   const [good, setGood] = useState('');
-  const [rejected, setRejected] = useState('');
+  // losses follow planned − good until the user types their own figure
+  const [rejectedInput, setRejected] = useState<string | null>(null);
+  const autoRejected = /^\d+(\.\d+)?$/.test(planned) && /^\d+(\.\d+)?$/.test(good) ? D.max(new D(planned).minus(good), 0).toString() : '';
+  const rejected = rejectedInput ?? autoRejected;
   const [abnormal, setAbnormal] = useState(false);
   const [reason, setReason] = useState('');
   const [inputs, setInputs] = useState<{ productId: string; qty: string }[]>([{ productId: '', qty: '' }]);
@@ -106,7 +109,7 @@ function BatchForm({ onClose }: { onClose: () => void }) {
           </Field>
           <Field label={t('production.planned')}>{(id) => <NumberInput id={id} dp={6} value={planned} onChange={setPlanned} />}</Field>
           <Field label={t('production.good')}>{(id) => <NumberInput id={id} dp={6} value={good} onChange={setGood} />}</Field>
-          <Field label={t('production.rejected')}>{(id) => <NumberInput id={id} dp={6} value={rejected} onChange={setRejected} />}</Field>
+          <Field label={t('production.rejected')}>{(id) => <NumberInput id={id} dp={6} value={rejected} onChange={(v) => setRejected(v)} />}</Field>
           <div className="flex items-end">{yieldPct ? <p className="num pb-3 text-sm">{t('production.yield')}: <b>{yieldPct}%</b></p> : null}</div>
         </div>
 
