@@ -1,0 +1,23 @@
+{
+  "name": "bessma-erp",
+  "private": true,
+  "packageManager": "pnpm@10.28.2",
+  "scripts": {
+    "dev": "pnpm -r --parallel --filter @bessma/api --filter @bessma/web dev",
+    "dev:api": "pnpm --filter @bessma/api dev",
+    "dev:web": "pnpm --filter @bessma/web dev",
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm --filter @bessma/shared test && pnpm --filter @bessma/api test",
+    "db:migrate": "pnpm --filter @bessma/api db:migrate",
+    "db:seed": "pnpm --filter @bessma/api db:seed",
+    "db:reset": "pnpm --filter @bessma/api db:reset",
+    "e2e": "playwright test",
+    "tutorial:record": "playwright test -c tutorial/playwright.config.ts --max-failures=1 && node tutorial/concat.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "typescript": "^7.0.2",
+    "dotenv": "^18.0.10"
+  }
+}

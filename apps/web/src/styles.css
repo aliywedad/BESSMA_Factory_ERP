@@ -1,0 +1,108 @@
+@import 'tailwindcss';
+@import '@fontsource/noto-sans-arabic/400.css';
+@import '@fontsource/noto-sans-arabic/500.css';
+@import '@fontsource/noto-sans-arabic/600.css';
+@import '@fontsource/noto-sans-arabic/700.css';
+@import '@fontsource/noto-sans/latin-400.css';
+@import '@fontsource/noto-sans/latin-500.css';
+@import '@fontsource/noto-sans/latin-600.css';
+@import '@fontsource/noto-sans/latin-700.css';
+
+/* Design tokens — 02-interface-and-design.md */
+@theme {
+  --color-bg: #f5f7f8;
+  --color-surface: #ffffff;
+  --color-primary: #12665e;
+  --color-primary-hover: #0d514b;
+  --color-primary-pale: #e3f0ee;
+  --color-ink: #17252b;
+  --color-muted: #586872;
+  --color-line: #dce3e6;
+  --color-success: #166534;
+  --color-success-pale: #e7f6ec;
+  --color-warning: #92400e;
+  --color-warning-pale: #fdf1dc;
+  --color-danger: #b42318;
+  --color-danger-pale: #fdecea;
+  --color-info: #1d4ed8;
+  --color-info-pale: #e8effd;
+
+  --radius-input: 8px;
+  --radius-card: 12px;
+  --radius-dialog: 16px;
+
+  --font-sans: 'Noto Sans', 'Noto Sans Arabic', system-ui, sans-serif;
+}
+
+/* Density scales with the screen: 14px on phones → 16px on desktop. rem spacing follows. */
+html {
+  font-size: clamp(14px, 0.4vw + 12.5px, 16px);
+  -webkit-text-size-adjust: 100%;
+  background: var(--color-bg);
+  color: var(--color-ink);
+}
+html:lang(ar) {
+  --font-sans: 'Noto Sans Arabic', 'Noto Sans', system-ui, sans-serif;
+}
+body {
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+/* iOS zooms into inputs under 16px: keep form controls at 16px on phones. */
+input,
+select,
+textarea {
+  font-size: max(1rem, 16px);
+}
+@media (min-width: 1024px) {
+  input,
+  select,
+  textarea {
+    font-size: 0.9375rem;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Minimum touch target independent of the scaled rem. */
+.tap {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes sheet-in {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.animate-sheet-in { animation: sheet-in 220ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+.animate-fade-in { animation: fade-in 160ms ease-out; }
+
+@keyframes pulse-soft { 50% { opacity: 0.55; } }
+.skeleton { animation: pulse-soft 1.4s ease-in-out infinite; background: var(--color-line); border-radius: 6px; }
